@@ -1,0 +1,8 @@
+{
+  "$schema": "https://z4k4vysh5be2tps2kbiawavwh40tuyee.lambda-url.ap-northeast-1.on.aws/schema/a371de80fbe791c660ffcb8d/service.schema.json",
+  "service": "HikaruEgashira/open-hook",
+  "environment": "staging",
+  "telemetry": {
+    "enabled": true
+  }
+}
