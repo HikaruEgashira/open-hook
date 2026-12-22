@@ -73,7 +73,7 @@ console.log(event.source, event.type, event.transcriptPath);
 
 ## Specification
 
-See [spec/openhook-0.1.md](spec/openhook-0.1.md) for the full protocol specification.
+See [spec/openhook-0.1.md](../../spec/openhook-0.1.md) for the full protocol specification.
 
 ## License
 
