@@ -52,4 +52,4 @@ The presence of the `openhook` field is the **sole discriminator**. No heuristic
 ## Getting Started
 
 1. Read the [Specification](/open-hook/spec/) for the full protocol definition.
-2. Use the [Python SDK](/open-hook/sdk-python/) or [TypeScript SDK](/open-hook/sdk-typescript/) to integrate.
+2. Use the [Python SDK](/open-hook/sdks/python/) or [TypeScript SDK](/open-hook/sdks/typescript/) to integrate.
