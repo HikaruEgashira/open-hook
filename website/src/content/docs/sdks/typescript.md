@@ -12,9 +12,10 @@ npm install @openhook/sdk
 ## Consuming Events (Hook Side)
 
 ```typescript
+import { readFileSync } from 'node:fs';
 import { OpenHookEvent, isOpenhook, fromLegacy } from '@openhook/sdk';
 
-const payload = JSON.parse(await readStdin());
+const payload = JSON.parse(readFileSync(0, 'utf8'));
 
 const event = isOpenhook(payload)
   ? OpenHookEvent.fromObject(payload)

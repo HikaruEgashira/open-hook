@@ -12,7 +12,7 @@ pip install openhook
 ## Consuming Events (Hook Side)
 
 ```python
-from openhook import parse_stdin, is_openhook, from_legacy
+from openhook import OpenHookEvent, is_openhook, from_legacy
 
 import json, sys
 
@@ -65,11 +65,11 @@ except ValidationError as e:
 Convert payloads from tools that don't yet support OpenHook:
 
 ```python
-from openhook import from_legacy
+from openhook import EventType, from_legacy
 
 # Claude Code legacy format
 event = from_legacy({"sessionId": "abc", "transcriptPath": "/t.jsonl"})
-assert event.source == "unknown"  # auto-detected when possible
+assert event.source == "claude-code"  # detected from sessionId or transcriptPath
 assert event.transcript_path is not None
 
 # Copilot legacy format
