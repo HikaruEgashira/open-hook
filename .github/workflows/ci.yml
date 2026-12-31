@@ -4,36 +4,40 @@ on:
   workflow_dispatch:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  python:
+  checks:
     runs-on: hikae-2vcpu-ubuntu-2404
-    defaults:
-      run:
-        working-directory: packages/python
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
-      - run: uv run pytest tests/ -v
-
-  typescript:
-    runs-on: hikae-2vcpu-ubuntu-2404
-    defaults:
-      run:
-        working-directory: packages/typescript
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
-      - run: npm ci
-      - run: npm run build
-      - run: npm test
+      - parallel:
+          - name: Python tests
+            working-directory: packages/python
+            run: uv run pytest tests/ -v
+          - name: TypeScript build and tests
+            working-directory: packages/typescript
+            run: |
+              npm ci
+              npm run build
+              npm test
+          - name: Validate schema examples
+            run: npx ajv-cli validate -s spec/schemas/envelope.schema.json -d "spec/examples/*.json" --spec=draft2020
 
-  schema-validate:
-    runs-on: hikae-2vcpu-ubuntu-2404
+  quality-gate:
+    if: always()
+    needs: checks
+    permissions: {}
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - run: npx ajv-cli validate -s spec/schemas/envelope.schema.json -d "spec/examples/*.json" --spec=draft2020
+      - name: Require every check to succeed
+        env:
+          RESULT: ${{ needs.checks.result }}
+        run: test "$RESULT" = success
