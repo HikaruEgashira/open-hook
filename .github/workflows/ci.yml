@@ -37,3 +37,18 @@ jobs:
         with:
           node-version: 24
       - run: npx ajv-cli validate -s spec/schemas/envelope.schema.json -d "spec/examples/*.json" --spec=draft2020
+
+  quality-gate:
+    if: always()
+    needs: [python, typescript, schema-validate]
+    permissions: {}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require every check to succeed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ' ) }}
+        run: |
+          for result in $RESULTS; do
+            test "$result" = success || exit 1
+          done
+          test -n "$RESULTS"
